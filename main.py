@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 from InquirerPy import inquirer
+from motor import verificar_nivel
 
 
 
@@ -84,25 +85,6 @@ def atualizar_progresso(jogador,missao, incremento):
     else:
         print(f"Progresso atualizado: {missao['progresso']} {missao['unidade']}")
 
-
-# Função para verificar se o jogador subiu de nível
-def verificar_nivel(jogador):
-    xp_atual = jogador["xp"]
-
-    while xp_atual >= jogador["proximo_nivel"]:
-        jogador["nivel"] += 1
-        print(f"Parabéns! Você subiu para o nível {jogador['nivel']}!")
-        
-        if jogador["nivel"] in titulos:
-            jogador["titulo"] = titulos[jogador["nivel"]]        
-            print(f"🏆 Novo título conquistado!\n⚔️ {jogador['titulo']}")
-            
-        xp_restante = xp_atual - jogador["proximo_nivel"]
-        xp_atual = xp_restante
-        jogador["xp"] = xp_atual
-        jogador["proximo_nivel"] = int(
-        jogador["proximo_nivel"] * 1.5)  # Aumenta a meta para o próximo nível
-        print(f"Requisito para o próximo nível: {jogador['proximo_nivel']} XP")
 
 
 # Função exibir quadro de missões e iniciar missão

@@ -1,6 +1,7 @@
 import flet as ft
 import json
 from pathlib import Path
+from motor import verificar_nivel
 
 # Roda codigo
 # .\.venv\Scripts\python.exe interface.py
@@ -97,12 +98,12 @@ def main(page: ft.Page):
                 if missao["progresso"] >= missao["meta"]:
                     missao["progresso"] = missao["meta"]
                     jogador["xp"] += missao["recompensa"]
+                    verificar_nivel(jogador)  # Verifica se o jogador subiu de nível após ganhar XP
                     missao["status"] = "concluida"
                 atualizar_status_missao()
                 atualizar_status(e)
                 
-    teste
-    
+
     
     # Campo de entrada para progresso
     campo_progresso = ft.TextField(label="Progresso", width=200, color="#f4ede4", text_align=ft.TextAlign.CENTER, keyboard_type=ft.KeyboardType.NUMBER, border_color="#f0b41a", focused_border_color="#f0b41a")
