@@ -1,13 +1,13 @@
 import flet as ft
 import json
 from pathlib import Path
-from motor import verificar_nivel
+from motor import verificar_nivel, criar_missao
 
 # Roda codigo
 # .\.venv\Scripts\python.exe interface.py
 
 def main(page: ft.Page):
-    
+    page.scroll = "adaptive"
     # Função para atualizar o status do jogador
     def atualizar_status(e):
         nonlocal dados, missoes,jogador
@@ -103,6 +103,69 @@ def main(page: ft.Page):
                 atualizar_status_missao()
                 atualizar_status(e)
                 
+    
+    # Função para criar uma nova missão
+    def criar_nova_missao(e):
+        
+        def apagar_campo_erro(e):
+            if e.control.error is not None:
+                e.control.value = ""
+                e.control.error = None
+                e.control.update()
+        
+        
+        campo_nome = ft.TextField(label="Nome da Missão", width=300, color="white", text_align=ft.TextAlign.START, border_color="#f0b41a", focused_border_color="#f0b41a", on_click=apagar_campo_erro)
+        campo_descricao = ft.TextField(label="Descrição da Missão", width=400, color="white", text_align=ft.TextAlign.START, border_color="#f0b41a", focused_border_color="#f0b41a", on_click=apagar_campo_erro)
+        campo_meta = ft.TextField(label="Meta da Missão", width=200, color="white", text_align=ft.TextAlign.START, keyboard_type=ft.KeyboardType.NUMBER, border_color="#f0b41a", focused_border_color="#f0b41a", on_click=apagar_campo_erro)
+        campo_unidade = ft.TextField(label="Unidade da Missão", width=200, color="white", text_align=ft.TextAlign.START, border_color="#f0b41a", focused_border_color="#f0b41a", on_click=apagar_campo_erro)
+        campo_recompensa = ft.TextField(label="Recompensa da Missão", width=200, color="white", text_align=ft.TextAlign.START, keyboard_type=ft.KeyboardType.NUMBER, border_color="#f0b41a", focused_border_color="#f0b41a", on_click=apagar_campo_erro)
+        
+        def salvar_missao(e):
+            nome = campo_nome.value
+            descricao = campo_descricao.value
+            meta = campo_meta.value
+            unidade = campo_unidade.value
+            recompensa = campo_recompensa.value
+            
+            if not nome:
+                campo_nome.error = "O nome da missão é obrigatório."
+                campo_nome.update()
+                return
+            if not meta.isdigit() or int(meta) <= 0:
+                campo_meta.error = "A meta deve ser um número positivo."
+                campo_meta.update() # Atualiza o campo para mostrar o erro
+                return
+            if not unidade:
+                campo_unidade.error = "A unidade da missão é obrigatória."
+                campo_unidade.update() # Atualiza o campo para mostrar o erro
+                return
+            if not recompensa.isdigit() or int(recompensa) <= 0:
+                campo_recompensa.error = "A recompensa deve ser um número positivo."
+                campo_recompensa.update() # Atualiza o campo para mostrar o erro
+                return
+        
+        botao_salvar = ft.Button(
+            content=ft.Text("Salvar Missão"), bgcolor="#b8801b",
+            on_click= salvar_missao
+        )
+        
+        
+        # Container da nova missão
+        container_nova_missao = ft.Container(
+            content=ft.Column(
+                controls=[
+                    campo_nome,
+                    campo_descricao,
+                    campo_meta,
+                    campo_unidade,
+                    campo_recompensa,
+                    botao_salvar
+                ]
+            )
+        )
+        
+        page.add(container_nova_missao)
+        
 
     
     # Campo de entrada para progresso
@@ -152,6 +215,8 @@ def main(page: ft.Page):
             ]), width=350, bgcolor="#181226", padding=16, border_radius=12) # Adiciona o container com informações da missão
     
     
+    
+    
     botao = ft.Button(
         content=ft.Text("Atualizar Status"), bgcolor="#b8801b",
         on_click=atualizar_status
@@ -179,6 +244,11 @@ def main(page: ft.Page):
         on_click=registrar_progresso
     )
     
+    botao_nova_missao = ft.Button(
+        content=ft.Text("Nova Missão"), bgcolor="#b8801b",
+        on_click=criar_nova_missao
+    )
+    
     
     page.theme_mode = ft.ThemeMode.DARK
     page.bgcolor = "#0e0b14"
@@ -187,5 +257,5 @@ def main(page: ft.Page):
     page.add(container) # Adiciona o container à página
     page.add(container_missoes) # Adiciona o container de missões à página
     page.add(botao) # Adiciona o botão à página
-    page.add(ft.Row(controls=[botao_anterior, botao_iniciar, botao_proxima, botao_registrar], alignment=ft.MainAxisAlignment.CENTER)) # Adiciona os botões de navegação das missões à página
+    page.add(ft.Row(controls=[botao_anterior, botao_iniciar, botao_proxima, botao_registrar, botao_nova_missao], alignment=ft.MainAxisAlignment.CENTER)) # Adiciona os botões de navegação das missões à página
 ft.run(main)

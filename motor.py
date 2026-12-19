@@ -37,3 +37,21 @@ def verificar_nivel(jogador):
         jogador["proximo_nivel"] = int(
         jogador["proximo_nivel"] * 1.5)  # Aumenta a meta para o próximo nível
         print(f"Requisito para o próximo nível: {jogador['proximo_nivel']} XP")
+
+
+# Função para criar novas missões
+def criar_missao(nome, descricao, meta, unidade, recompensa):
+    
+    # Dicionário da nova missão
+    nova_missao = {
+        "nome": nome,
+        "descricao": descricao,
+        "meta": meta,
+        "progresso": 0,
+        "unidade": unidade,
+        "recompensa": recompensa,
+        "status": "nao iniciada"
+    }
+    
+    return nova_missao
+    
