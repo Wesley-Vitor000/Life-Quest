@@ -143,6 +143,16 @@ def main(page: ft.Page):
                 campo_recompensa.error = "A recompensa deve ser um número positivo."
                 campo_recompensa.update() # Atualiza o campo para mostrar o erro
                 return
+            
+            
+            
+            nova_missao =  criar_missao(nome, descricao, int(meta), unidade, int(recompensa))
+            missoes.append(nova_missao) # Adiciona a nova missão à lista de missões em forma de dicionário
+            atualizar_status_missao() # Salva a nova missão no arquivo JSON
+            atualizar_quadro() # Atualiza o quadro da missão com a nova missão
+            
+            
+            
         
         botao_salvar = ft.Button(
             content=ft.Text("Salvar Missão"), bgcolor="#b8801b",

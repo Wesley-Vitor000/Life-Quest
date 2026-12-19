@@ -54,4 +54,4 @@ def criar_missao(nome, descricao, meta, unidade, recompensa):
     }
     
     return nova_missao
-    
+
